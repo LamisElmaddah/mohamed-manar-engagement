@@ -1,0 +1,40 @@
+ENGAGEMENT GUESTBOOK SETUP
+
+The invitation website now includes a guestbook that sends messages to your Google Sheet
+and displays saved messages on the same page.
+
+IMPORTANT: Update the Apps Script deployment before testing the website.
+The current deployed script must be replaced with the contents of Code.gs in this folder.
+
+1. Open the Google Sheet named "Engagement Guestbook".
+2. Open Extensions > Apps Script.
+3. Replace the current Code.gs contents with the Code.gs file included here.
+4. Save.
+5. Click Deploy > Manage deployments.
+6. Click the pencil icon to edit the existing Web App deployment.
+7. For Version, choose "New version", then click Deploy.
+8. Keep Execute as: Me, and Who has access: Anyone.
+9. Keep using this Web App URL in script.js:
+   https://script.google.com/macros/s/AKfycbzSET9weJUIsJHZps0fbxFsyaaGFwxqJtHMjZWVs7hM-mFSlh6SsqdIhiZR9C9cmjgc/exec
+
+The sheet tab must be named exactly: Sheet1
+Row 1 must contain the headers:
+A1 = Name
+B1 = Message
+
+The website files:
+- index.html
+- style.css
+- script.js
+
+Upload the updated website files to your hosting provider (Vercel) after the Apps Script deployment is updated.
+
+Testing:
+- Open the deployed invitation URL.
+- Scroll to "Leave Us A Message".
+- Submit a test name and message.
+- Check that a new row appears in Google Sheets.
+- Refresh the invitation page and check that the message appears in the Guestbook.
+
+Note:
+The website uses a public read endpoint for guestbook messages. Anyone who can access the invitation page can read the messages. Do not store private or sensitive information in this guestbook.
